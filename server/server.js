@@ -74,6 +74,17 @@ if (process.env.NODE_ENV === 'production' && fs.existsSync(clientDistPath)) {
   });
 }
 
+app.get('/', (_req, res) => {
+  const frontendUrl = (process.env.CLIENT_URL || '').split(',')[0].trim();
+  if (frontendUrl) {
+    return res.redirect(frontendUrl);
+  }
+  res.json({
+    message: 'CareerBridge API is running',
+    health: '/api/health',
+  });
+});
+
 app.use(notFound);
 app.use(errorHandler);
 

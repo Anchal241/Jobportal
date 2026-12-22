@@ -73,7 +73,8 @@ fsd/
 2. In Render, create a **Blueprint** from the repository and apply `render.yaml`.
    Set `MONGODB_URI` to your MongoDB Atlas connection string and set `CLIENT_URL`
    to the Netlify site URL once it exists. Render generates `JWT_SECRET` from
-   the blueprint. The API health check is `/api/health`.
+   the blueprint. Opening the Render service root redirects to `CLIENT_URL`;
+   the API health check is `/api/health`.
 3. In Netlify, import the same GitHub repository. `netlify.toml` configures the
    client build and SPA fallback. Set `VITE_API_URL` to
    `https://<your-render-service>.onrender.com/api` and deploy.
